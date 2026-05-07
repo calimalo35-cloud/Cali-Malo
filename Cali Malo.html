@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cali'Malo — Street Workout Saint-Malo</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,700;1,9..144,900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --marine:   #0A3D62;
+  --marine2:  #0d4d7a;
+  --brique:   #C0392B;
+  --brique2:  #d44433;
+  --encre:    #0A1929;
+  --creme:    #F5F1E8;
+  --pierre:   #D8CFB8;
+  --pierre2:  #c8bfa8;
+  --white:    #ffffff;
+  --text:     #0A1929;
+  --text-mid: #4a5060;
+  --text-muted: #8a8c94;
+  --border:   #e2ddd4;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--creme); color: var(--text); font-family: 'Poppins', sans-serif; overflow-x: hidden; }
+
+section[id] { scroll-margin-top: 68px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 500;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.8rem 3rem;
+  background: var(--encre);
+  border-bottom: 2px solid var(--marine);
+}
+.nav-logo-wrap { display: flex; align-items: center; gap: 0.8rem; text-decoration: none; }
+.nav-logo-svg { flex-shrink: 0; }
+.nav-logo-text {
+  font-family: 'Fraunces', serif; font-style: italic; font-weight: 900;
+  font-size: 1.4rem; color: var(--creme); letter-spacing: 0.5px; line-height: 1;
+}
+.nav-logo-text span { color: var(--brique); }
+.nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+.nav-links a {
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.5px;
+  color: rgba(245,241,232,0.65); text-decoration: none; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--creme); }
+.nav-cta {
+  background: var(--brique) !important; color: var(--creme) !important;
+  padding: 0.5rem 1.3rem; border-radius: 50px;
+  font-weight: 700 !important; transition: background 0.2s, transform 0.15s !important;
+}
+.nav-cta:hover { background: var(--brique2) !important; transform: translateY(-1px); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh; position: relative;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 0 2rem; overflow: hidden;
+}
+.hero-photo {
+  position: absolute; inset: 0; z-index: 0; overflow: hidden;
+}
+.hero-photo video {
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: 0.45; pointer-events: none;
+}
+.hero-photo::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(10,25,41,0.45) 0%, rgba(10,25,41,0.82) 100%);
+}
+.hero-content { position: relative; z-index: 1; max-width: 800px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: rgba(245,241,232,0.1); backdrop-filter: blur(8px);
+  border: 1px solid rgba(245,241,232,0.2);
+  color: var(--creme); font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+  padding: 0.4rem 1.1rem; border-radius: 50px; margin-bottom: 2rem;
+  opacity: 0; animation: fadeUp 0.6s 0.2s forwards;
+}
+.hero-title {
+  font-family: 'Fraunces', serif; font-style: italic; font-weight: 900;
+  font-size: clamp(3.5rem, 10vw, 8rem); line-height: 0.9;
+  color: var(--creme); margin-bottom: 1.2rem;
+  opacity: 0; animation: fadeUp 0.7s 0.4s forwards;
+}
+.hero-title .brique { color: var(--brique); }
+.hero-date {
+  display: inline-block;
+  background: var(--marine); color: var(--creme);
+  font-family: 'Fraunces', serif; font-style: italic; font-weight: 700;
+  font-size: 1.5rem; padding: 0.3rem 1.8rem; border-radius: 4px;
+  margin-bottom: 1.8rem;
+  opacity: 0; animation: fadeUp 0.7s 0.55s forwards;
+}
+.hero-pills {
+  display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+  opacity: 0; animation: fadeUp 0.7s 0.7s forwards;
+}
+.hero-pill {
+  display: flex; align-items: center; gap: 0.4rem;
+  background: rgba(245,241,232,0.08); border: 1px solid rgba(245,241,232,0.18);
+  color: var(--pierre); font-size: 0.78rem; font-weight: 500;
+  padding: 0.38rem 1rem; border-radius: 50px;
+}
+.hero-cta {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  opacity: 0; animation: fadeUp 0.7s 0.85s forwards;
+}
+.btn-pill {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.82rem; font-weight: 700;
+  padding: 0.8rem 2rem; border-radius: 50px;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;
+  transition: transform 0.15s, background 0.2s, border-color 0.2s;
+  cursor: pointer; border: none;
+}
+.btn-pill:hover { transform: translateY(-2px); }
+.btn-brique { background: var(--brique); color: var(--creme); }
+.btn-brique:hover { background: var(--brique2); }
+.btn-ghost-creme { background: transparent; color: var(--creme); border: 2px solid rgba(245,241,232,0.35); }
+.btn-ghost-creme:hover { border-color: var(--creme); background: rgba(245,241,232,0.08); }
+.hero-scroll {
+  position: absolute; bottom: 2.2rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  z-index: 2; opacity: 0; animation: fadeIn 1s 1.5s forwards;
+}
+.hero-scroll span { font-size: 0.58rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: rgba(245,241,232,0.35); }
+.scroll-dot { width: 26px; height: 40px; border: 1.5px solid rgba(245,241,232,0.25); border-radius: 20px; display: flex; justify-content: center; padding-top: 6px; }
+.scroll-dot::after { content: ''; width: 3px; height: 7px; background: var(--brique); border-radius: 2px; animation: scrollBob 1.6s ease-in-out infinite; }
+@keyframes scrollBob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+
+/* ── STATS BAND ── */
+.stats-band {
+  background: var(--marine); padding: 1.3rem 3rem;
+  display: flex; justify-content: center; gap: 6rem;
+}
+.stat-item { text-align: center; }
+.stat-num {
+  font-family: 'Fraunces', serif; font-style: italic; font-weight: 900;
+  font-size: 2.2rem; color: var(--creme); line-height: 1;
+}
+.stat-num sup { font-size: 1rem; }
+.stat-label { font-size: 0.62rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(245,241,232,0.6); margin-top: 0.2rem; }
+
+/* ── SHARED ── */
+.section-inner { max-width: 1120px; margin: 0 auto; }
+.section-label {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: rgba(192,57,43,0.1); color: var(--brique);
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  padding: 0.3rem 0.85rem; border-radius: 50px; margin-bottom: 0.9rem;
+  border: 1px solid rgba(192,57,43,0.2);
+}
+.section-label.marine { background: rgba(10,61,98,0.08); color: var(--marine); border-color: rgba(10,61,98,0.15); }
+.big-title {
+  font-family: 'Fraunces', serif; font-style: italic; font-weight: 900;
+  font-size: clamp(2.2rem, 4vw, 3.6rem); line-height: 1.05; margin-bottom: 1rem;
+}
+.big-title .brique { color: var(--brique); }
+.big-title .marine { color: var(--marine); }
+.big-title .creme { color: var(--creme); }
+
+/* ── EVENT ── */
+#event { background: var(--creme); padding: 7rem 3rem; }
+.event-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-top: 3rem; align-items: start; }
+.event-infos { display: flex; flex-direction: column; gap: 0.85rem; }
+.event-card {
+  background: var(--white); border-radius: 14px;
+  padding: 1.1rem 1.4rem; display: flex; gap: 1rem; align-items: center;
+  border: 1.5px solid var(--border);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.event-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(10,25,41,0.08); border-color: var(--pierre); }
+.ec-icon {
+  width: 46px; height: 46px; border-radius: 12px;
+  background: rgba(192,57,43,0.08); display: flex; align-items: center;
+  justify-content: center; font-size: 1.3rem; flex-shrink: 0;
+}
+.ec-icon.green { background: rgba(39,174,96,0.1); }
+.ec-label { font-size: 0.58rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--brique); margin-bottom: 0.12rem; }
+.ec-label.green { color: #27ae60; }
+.ec-val { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+.programme-card {
+  background: var(--white); border-radius: 14px; padding: 2rem;
+  border: 1.5px solid var(--border); border-top: 4px solid var(--marine);
+}
+.prog-head {
+  font-family: 'Fraunces', serif; font-style: italic; font-weight: 700;
+  font-size: 1.2rem; color: var(--marine); margin-bottom: 1.4rem;
+}
+.prog-list { display: flex; flex-direction: column; }
+.prog-row {
+  display: flex; gap: 1rem; align-items: flex-start;
+  padding: 0.7rem 0.5rem; border-radius: 8px; transition: background 0.18s;
+}
+.prog-row:hover { background: var(--creme); }
+.prog-time { font-family: 'Fraunces', serif; font-style: italic; font-weight: 700; font-size: 0.95rem; color: var(--brique); min-width: 58px; flex-shrink: 0; }
+.prog-dot { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; padding-top: 5px; }
+.prog-dot-circle { width: 7px; height: 7px; border-radius: 50%; background: var(--marine); }
+.prog-dot-line { width: 1px; flex: 1; background: var(--pierre); margin-top: 3px; min-height: 14px; }
+.prog-text { font-size: 0.82rem; color: var(--text-mid); line-height: 1.45; padding-top: 2px; }
+
+/* ── LIEU ── */
+#lieu { background: var(--encre); padding: 7rem 3rem; }
+.lieu-intro { max-width: 560px; margin-bottom: 3rem; }
+.lieu-intro p { font-size: 0.93rem; color: rgba(216,207,184,0.7); line-height: 1.8; margin-top: 0.8rem; }
+.video-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: 1.2rem; }
+.video-card { position: relative; border-radius: 16px; overflow: hidden; background: var(--marine); cursor: pointer; }
+.video-card:first-child { grid-column: 1 / -1; aspect-ratio: 16/7; }
+.video-card:not(:first-child) { aspect-ratio: 16/9; }
+.video-card video { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 16px; }
+.video-card .video-overlay {
+  position: absolute; inset: 0; border-radius: 16px;
+  background: linear-gradient(to top, rgba(10,25,41,0.7) 0%, transparent 55%);
+  display: flex; align-items: flex-end; padding: 1.2rem 1.4rem;
+  opacity: 1; transition: opacity 0.3s;
+}
+.video-card:hover .video-overlay { opacity: 0.6; }
+.video-card .video-label {
+  font-family: 'Fraunces', serif; font-style: italic; font-weight: 700;
+  font-size: 0.95rem; color: var(--creme);
+}
+.video-card .play-btn {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 52px; height: 52px; border-radius: 50%;
+  background: rgba(192,57,43,0.9); display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; transition: transform 0.2s, background 0.2s;
+  opacity: 0; pointer-events: none;
+}
+.video-card:hover .play-btn { opacity: 1; }
+.video-card:hover .play-btn { transform: translate(-50%, -50%) scale(1.1); background: var(--brique); }
+
+/* ── ABOUT ── */
+#about { background: var(--white); padding: 7rem 3rem; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.about-visual { position: relative; }
+.about-img-wrap {
+  border-radius: 20px; overflow: hidden;
+  background: var(--encre);
+  aspect-ratio: 4/5;
+  box-shadow: 0 20px 60px rgba(10,25,41,0.25);
+  position: relative;
+}
+.about-img-wrap video {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.about-img-wrap::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,25,41,0.55) 0%, transparent 50%);
+  pointer-events: none;
+}
+.about-img-emoji { font-size: 7rem; position: relative; z-index: 1; }
+.about-badge {
+  position: absolute; bottom: -1rem; right: -1rem;
+  background: var(--brique); color: var(--creme);
+  font-family: 'Fraunces', serif; font-style: italic; font-weight: 900;
+  font-size: 0.9rem; padding: 0.8rem 1.3rem; border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(192,57,43,0.4); line-height: 1.4;
+}
+.about-text p { font-size: 0.93rem; line-height: 1.9; color: var(--text-mid); margin-bottom: 1rem; }
+.about-text p b { color: var(--text); font-weight: 700; }
+.about-text .hl { color: var(--brique); font-weight: 600; }
+.about-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+.pill-tag {
+  background: var(--creme); border: 1.5px solid var(--pierre);
+  color: var(--text-mid); font-size: 0.7rem; font-weight: 600;
+  padding: 0.28rem 0.8rem; border-radius: 50px;
+}
+.about-info-box {
+  margin-top: 2rem; background: rgba(10,61,98,0.05); border-radius: 12px;
+  border-left: 3px solid var(--marine); padding: 1.2rem 1.5rem;
+  display: flex; flex-direction: column; gap: 0.6rem;
+}
+.info-line { font-size: 0.82rem; color: var(--text-mid); display: flex; gap: 0.7rem; align-items: flex-start; }
+.info-dot { color: var(--marine); font-weight: 900; flex-shrink: 0; }
+
+/* ── SPORT — dark section ── */
+#sport { background: var(--encre); padding: 7rem 3rem; }
+.sport-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3rem; }
+.sport-card {
+  background: rgba(245,241,232,0.04); border-radius: 16px; padding: 2rem 1.8rem;
+  border: 1.5px solid rgba(245,241,232,0.08);
+  transition: transform 0.25s, background 0.25s, border-color 0.25s;
+  position: relative; overflow: hidden;
+}
+.sport-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--brique); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.sport-card:hover { transform: translateY(-5px); background: rgba(245,241,232,0.07); border-color: rgba(192,57,43,0.3); }
+.sport-card:hover::before { transform: scaleX(1); }
+.sport-num { font-family: 'Fraunces', serif; font-style: italic; font-weight: 900; font-size: 3.5rem; color: rgba(245,241,232,0.06); line-height: 1; margin-bottom: 0.8rem; }
+.sport-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  background: rgba(192,57,43,0.15); display: flex; align-items: center;
+  justify-content: center; font-size: 1.5rem; margin-bottom: 1.2rem;
+  border: 1px solid rgba(192,57,43,0.25);
+}
+.sport-name { font-family: 'Fraunces', serif; font-style: italic; font-weight: 700; font-size: 1.2rem; color: var(--creme); margin-bottom: 0.6rem; }
+.sport-desc { font-size: 0.82rem; color: rgba(216,207,184,0.65); line-height: 1.75; }
+
+/* ── TEAM ── */
+#team { background: var(--creme); padding: 7rem 3rem; }
+.team-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.5rem; margin-top: 3rem; }
+.team-card {
+  background: var(--white); border-radius: 16px; padding: 2.2rem;
+  border: 1.5px solid var(--border);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.team-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(10,25,41,0.08); }
+.team-avatar {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--marine), var(--encre));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif; font-style: italic; font-size: 1.5rem; font-weight: 900;
+  color: var(--creme); margin-bottom: 1.2rem;
+  box-shadow: 0 6px 18px rgba(10,61,98,0.3);
+}
+.team-name { font-family: 'Fraunces', serif; font-style: italic; font-weight: 900; font-size: 1.4rem; margin-bottom: 0.2rem; color: var(--text); }
+.team-role { font-size: 0.65rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--brique); margin-bottom: 0.9rem; }
+.team-bio { font-size: 0.82rem; color: var(--text-mid); line-height: 1.7; }
+.obj-box {
+  background: var(--encre); border-radius: 16px; padding: 2.5rem; margin-top: 1.5rem;
+  border: 1.5px solid rgba(10,61,98,0.4);
+}
+.obj-title { font-family: 'Fraunces', serif; font-style: italic; font-weight: 900; font-size: 1.1rem; color: var(--creme); margin-bottom: 1.5rem; }
+.obj-items { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.obj-item { display: flex; gap: 0.7rem; align-items: flex-start; font-size: 0.82rem; color: rgba(216,207,184,0.7); line-height: 1.5; }
+.obj-arrow { color: var(--brique); flex-shrink: 0; font-weight: 700; }
+
+/* ── CONTACT ── */
+#contact { background: var(--encre); padding: 7rem 3rem; position: relative; }
+#contact::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--marine), var(--brique), var(--marine)); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+.contact-cards { display: flex; flex-direction: column; gap: 0.85rem; margin-top: 2rem; }
+.contact-card {
+  background: rgba(245,241,232,0.04); border-radius: 12px;
+  padding: 1rem 1.4rem; display: flex; gap: 1rem; align-items: center;
+  border: 1.5px solid rgba(245,241,232,0.08);
+  transition: transform 0.2s, border-color 0.2s, background 0.2s;
+}
+.contact-card:hover { transform: translateX(4px); border-color: var(--brique); background: rgba(192,57,43,0.06); }
+.cc-ico {
+  width: 42px; height: 42px; border-radius: 11px;
+  background: rgba(192,57,43,0.15); display: flex; align-items: center;
+  justify-content: center; font-size: 1.2rem; flex-shrink: 0;
+  border: 1px solid rgba(192,57,43,0.2);
+}
+.cc-label { font-size: 0.57rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--brique); margin-bottom: 0.12rem; }
+.cc-val { font-size: 0.88rem; font-weight: 600; color: var(--creme); }
+.cc-val a { color: var(--creme); text-decoration: none; transition: color 0.2s; }
+.cc-val a:hover { color: var(--pierre); }
+.form-box {
+  background: rgba(245,241,232,0.04); border-radius: 16px; padding: 2.4rem;
+  border: 1.5px solid rgba(245,241,232,0.08); border-top: 4px solid var(--marine);
+}
+.form-box-title { font-family: 'Fraunces', serif; font-style: italic; font-weight: 700; font-size: 1.2rem; color: var(--creme); margin-bottom: 1.5rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.32rem; margin-bottom: 1rem; }
+.form-group label { font-size: 0.58rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(216,207,184,0.6); }
+.form-group input, .form-group textarea, .form-group select {
+  background: rgba(245,241,232,0.06); border: 1.5px solid rgba(245,241,232,0.1);
+  color: var(--creme); padding: 0.75rem 1rem;
+  font-family: 'Poppins', sans-serif; font-size: 0.85rem;
+  outline: none; transition: border-color 0.2s, background 0.2s; resize: vertical;
+  border-radius: 9px;
+}
+.form-group input::placeholder, .form-group textarea::placeholder { color: rgba(245,241,232,0.25); }
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--marine); background: rgba(245,241,232,0.08); }
+.form-group select option { background: var(--encre); }
+.form-group textarea { min-height: 105px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+/* ── FOOTER ── */
+footer {
+  background: #060e16; padding: 2rem 3rem;
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 2px solid rgba(10,61,98,0.5);
+}
+.footer-logo {
+  font-family: 'Fraunces', serif; font-style: italic; font-weight: 900;
+  font-size: 1.4rem; color: var(--creme); letter-spacing: 0.5px;
+}
+.footer-logo span { color: var(--brique); }
+.footer-mid { text-align: center; }
+.footer-mid p { font-size: 0.7rem; color: rgba(245,241,232,0.25); }
+.footer-mid .affil { color: rgba(10,61,98,0.9); font-weight: 600; font-size: 0.7rem; margin-top: 0.2rem; color: #4a8ec2; }
+.footer-ig {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--brique); color: var(--creme);
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px;
+  text-decoration: none; padding: 0.48rem 1.2rem; border-radius: 50px;
+  transition: background 0.2s, transform 0.15s;
+}
+.footer-ig:hover { background: var(--brique2); transform: translateY(-1px); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from{opacity:0;transform:translateY(26px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+.reveal { opacity:0; transform:translateY(30px); transition:opacity 0.7s ease,transform 0.7s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.reveal-left { opacity:0; transform:translateX(-30px); transition:opacity 0.7s ease,transform 0.7s ease; }
+.reveal-left.visible { opacity:1; transform:translateX(0); }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--encre); }
+::-webkit-scrollbar-thumb { background: var(--brique); border-radius: 2px; }
+
+@media(max-width:900px) {
+  nav { padding: 0.8rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero { padding: 0 1.5rem; }
+  #event, #about, #sport, #team, #contact { padding: 5rem 1.5rem; }
+  .event-grid, .about-grid, .team-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .sport-grid { grid-template-columns: 1fr; }
+  .obj-items { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 1.2rem; text-align: center; }
+  .stats-band { gap: 2rem; flex-wrap: wrap; padding: 1.3rem 1.5rem; }
+  .form-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo-wrap">
+    <svg class="nav-logo-svg" width="38" height="38" viewBox="0 0 38 38" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="19" cy="19" r="18" fill="#0A3D62"/>
+      <circle cx="19" cy="19" r="17.2" fill="none" stroke="rgba(245,241,232,0.2)" stroke-width="0.6"/>
+      <ellipse cx="19" cy="20" rx="14" ry="5" fill="none" stroke="#C0392B" stroke-width="1.8"/>
+      <text x="19" y="17" text-anchor="middle" fill="#F5F1E8" font-family="serif" font-size="8.5" font-weight="900" font-style="italic">Cali</text>
+      <text x="19" y="27" text-anchor="middle" fill="#F5F1E8" font-family="serif" font-size="8.5" font-weight="900" font-style="italic">Malo</text>
+      <path d="M26 20.5 L27.5 19.5 L27 21 Z" fill="#C0392B"/>
+    </svg>
+    <div class="nav-logo-text">Cali<span>'</span>Malo</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#event">Événement</a></li>
+    <li><a href="#about">Qui sommes nous</a></li>
+    <li><a href="#team">Les membres</a></li>
+    <li><a href="#contact" class="nav-cta">Nous contacter →</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-photo">
+    <video autoplay muted loop playsinline>
+      <source src="videos/plan-horizontal.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">⚓ 1er rassemblement régional · Saint-Malo</div>
+    <h1 class="hero-title">
+      Rassemblement<br><span class="brique">Street Workout</span>
+    </h1>
+    <div class="hero-date">04 Juillet 2026</div>
+    <div class="hero-pills">
+      <div class="hero-pill">⏰ 13h — 19h</div>
+      <div class="hero-pill">📍 3 Sq. de l'Islet, Saint-Malo</div>
+      <div class="hero-pill">🎟️ Entrée gratuite</div>
+    </div>
+    <div class="hero-cta">
+      <a href="#event" class="btn-pill btn-brique">Le programme →</a>
+      <a href="#contact" class="btn-pill btn-ghost-creme">Nous contacter</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-dot"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="stat-item"><div class="stat-num">100</div><div class="stat-label">Participants</div></div>
+  <div class="stat-item"><div class="stat-num">6H</div><div class="stat-label">De sport & partage</div></div>
+  <div class="stat-item"><div class="stat-num">1<sup>er</sup></div><div class="stat-label">Rassemblement régional</div></div>
+  <div class="stat-item"><div class="stat-num">0€</div><div class="stat-label">Entrée gratuite</div></div>
+</div>
+
+<!-- EVENT -->
+<section id="event">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">📅 L'événement</div>
+      <h2 class="big-title">Programme du <span class="brique">04 juillet</span></h2>
+    </div>
+    <div class="event-grid">
+      <div class="event-infos reveal-left">
+        <div class="event-card"><div class="ec-icon">📅</div><div><div class="ec-label">Date</div><div class="ec-val">Samedi 4 Juillet 2026</div></div></div>
+        <div class="event-card"><div class="ec-icon">⏰</div><div><div class="ec-label">Horaires</div><div class="ec-val">13h00 → 19h00</div></div></div>
+        <div class="event-card"><div class="ec-icon">📍</div><div><div class="ec-label">Lieu</div><div class="ec-val">3 Square de l'Islet · 35400 Saint-Malo</div></div></div>
+        <div class="event-card"><div class="ec-icon">👥</div><div><div class="ec-label">Participants attendus</div><div class="ec-val">~100 personnes</div></div></div>
+        <div class="event-card"><div class="ec-icon">🎟️</div><div><div class="ec-label">Accès</div><div class="ec-val">Gratuit — Ouvert à tous</div></div></div>
+        <div class="event-card"><div class="ec-icon green">🥤</div><div><div class="ec-label green">Buvette</div><div class="ec-val">Sur place · Boissons non alcoolisées</div></div></div>
+      </div>
+      <div class="programme-card reveal">
+        <div class="prog-head">⚡ Programme de la journée</div>
+        <div class="prog-list">
+          <div class="prog-row"><span class="prog-time">13H</span><div class="prog-dot"><div class="prog-dot-circle"></div><div class="prog-dot-line"></div></div><span class="prog-text">Accueil des participants &amp; installation</span></div>
+          <div class="prog-row"><span class="prog-time">13H30</span><div class="prog-dot"><div class="prog-dot-circle"></div><div class="prog-dot-line"></div></div><span class="prog-text">Ouverture officielle de la manifestation</span></div>
+          <div class="prog-row"><span class="prog-time">14H</span><div class="prog-dot"><div class="prog-dot-circle"></div><div class="prog-dot-line"></div></div><span class="prog-text">Sessions libres d'entraînement</span></div>
+          <div class="prog-row"><span class="prog-time">15H</span><div class="prog-dot"><div class="prog-dot-circle"></div><div class="prog-dot-line"></div></div><span class="prog-text">Démonstrations par des athlètes confirmés</span></div>
+          <div class="prog-row"><span class="prog-time">16H30</span><div class="prog-dot"><div class="prog-dot-circle"></div><div class="prog-dot-line"></div></div><span class="prog-text">Initiations ouvertes à tous les niveaux</span></div>
+          <div class="prog-row"><span class="prog-time">17H</span><div class="prog-dot"><div class="prog-dot-circle"></div><div class="prog-dot-line"></div></div><span class="prog-text">🥤 Animation buvette &amp; convivialité</span></div>
+          <div class="prog-row"><span class="prog-time">18H</span><div class="prog-dot"><div class="prog-dot-circle"></div><div class="prog-dot-line"></div></div><span class="prog-text">Échanges &amp; partage entre pratiquants</span></div>
+          <div class="prog-row"><span class="prog-time">19H</span><div class="prog-dot"><div class="prog-dot-circle"></div></div><span class="prog-text">🏁 Clôture de la manifestation</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIEU -->
+<section id="lieu">
+  <div class="section-inner">
+    <div class="lieu-intro reveal">
+      <div class="section-label">📍 Le lieu</div>
+      <h2 class="big-title"><span class="creme">Le parc de</span><br><span class="brique">l'Islet</span></h2>
+      <p>Le rassemblement se tiendra au parc street workout du Square de l'Islet à Saint-Malo — un espace urbain en plein air, équipé de barres et structures, idéal pour la pratique de la callisthénie.</p>
+    </div>
+    <div class="video-grid">
+      <div class="video-card reveal">
+        <video autoplay muted loop playsinline>
+          <source src="videos/plan-horizontal.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay">
+          <div class="video-label">Vue panoramique du parc</div>
+        </div>
+        <div class="play-btn">▶</div>
+      </div>
+      <div class="video-card reveal" style="transition-delay:0.1s">
+        <video autoplay muted loop playsinline>
+          <source src="videos/plan-parc.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay">
+          <div class="video-label">Le parc en action</div>
+        </div>
+        <div class="play-btn">▶</div>
+      </div>
+      <div class="video-card reveal" style="transition-delay:0.2s">
+        <video autoplay muted loop playsinline>
+          <source src="videos/coucher-soleil.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay">
+          <div class="video-label">Coucher de soleil sur le parc</div>
+        </div>
+        <div class="play-btn">▶</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-visual reveal-left">
+        <div class="about-img-wrap">
+          <video autoplay muted loop playsinline>
+            <source src="videos/traction-haute.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="about-badge">SAINT-MALO<br>EST. 2026</div>
+      </div>
+      <div class="about-text reveal">
+        <div class="section-label marine">⚓ Qui sommes nous</div>
+        <h2 class="big-title">Club de<br><span class="brique">Callisthénie</span><br>&amp; Street Workout</h2>
+        <p>Fondée en <b>avril 2026</b> par <b>Jean Vagne</b>, diplômé BPJEPS APT, notre association a pour mission de <span class="hl">promouvoir et enseigner la callisthénie et le street workout</span> par l'organisation de rassemblements, démonstrations, initiations et cours collectifs.</p>
+        <p>Nous croyons en un sport <b>sans barrières</b> — aucun matériel requis, praticable partout, à tout âge, dans tous les espaces de Saint-Malo et ses alentours.</p>
+        <div class="about-pills">
+          <span class="pill-tag">Sans matériel</span>
+          <span class="pill-tag">En plein air</span>
+          <span class="pill-tag">Tout âge</span>
+          <span class="pill-tag">Gratuit</span>
+          <span class="pill-tag">Affilié FFSWF</span>
+        </div>
+        <div class="about-info-box">
+          <div class="info-line"><span class="info-dot">◆</span>Affilié Fédération Française de Street Workout Freestyle</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPORT -->
+<section id="sport">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">💪 Le mouvement</div>
+      <h2 class="big-title"><span class="creme">Qu'est-ce que le</span><br><span class="brique">Street Workout ?</span></h2>
+    </div>
+    <div class="sport-grid">
+      <div class="sport-card reveal">
+        <div class="sport-num">01</div>
+        <div class="sport-icon">💪</div>
+        <div class="sport-name">Street Workout</div>
+        <p class="sport-desc">Discipline urbaine née dans les rues, elle utilise uniquement le poids du corps sur des barres et structures en plein air. Force brute, explosivité, liberté totale.</p>
+      </div>
+      <div class="sport-card reveal" style="transition-delay:0.1s">
+        <div class="sport-num">02</div>
+        <div class="sport-icon">🔥</div>
+        <div class="sport-name">Calisthenics</div>
+        <p class="sport-desc">Art du contrôle corporel total. Des mouvements statiques spectaculaires — front lever, planche, muscle up — accessibles après un entraînement progressif et rigoureux.</p>
+      </div>
+      <div class="sport-card reveal" style="transition-delay:0.2s">
+        <div class="sport-num">03</div>
+        <div class="sport-icon">🌊</div>
+        <div class="sport-name">Accessible à tous</div>
+        <p class="sport-desc">Aucun matériel, aucune salle, aucune cotisation. Pratiqué en extérieur, à tout âge et tout niveau. Le sport le plus démocratique et naturel qui soit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">👥 Les membres de l'association</div>
+      <h2 class="big-title">Ceux qui <span class="brique">portent</span> le projet</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-avatar">JV</div>
+        <div class="team-name">Jean Vagne</div>
+        <div class="team-role">Président &amp; Fondateur</div>
+        <p class="team-bio">21 ans, diplômé BPJEPS APT. À l'initiative du premier rassemblement de Street Workout &amp; Calisthenics de la région malouine. Pratiquant passionné et formateur.</p>
+      </div>
+      <div class="team-card reveal" style="transition-delay:0.1s">
+        <div class="team-avatar">AV</div>
+        <div class="team-name">Alexandre Vagne</div>
+        <div class="team-role">Co-Président</div>
+        <p class="team-bio">Co-fondateur de l'association, il soutient le développement du projet et la structuration de l'association pour les futurs événements malouins.</p>
+      </div>
+    </div>
+    <div class="obj-box reveal">
+      <div class="obj-title">🎯 Nos objectifs futurs</div>
+      <div class="obj-items">
+        <div class="obj-item"><span class="obj-arrow">→</span>Faire connaître la callisthénie &amp; le street workout à Saint-Malo</div>
+        <div class="obj-item"><span class="obj-arrow">→</span>Redynamiser le quartier de la Découverte</div>
+        <div class="obj-item"><span class="obj-arrow">→</span>Organiser une compétition de Street Workout</div>
+        <div class="obj-item"><span class="obj-arrow">→</span>Créer des cours collectifs et découverte</div>
+        <div class="obj-item"><span class="obj-arrow">→</span>Développer un 2e parc de street workout malouin</div>
+        <div class="obj-item"><span class="obj-arrow">→</span>Rejoindre le Conseil Municipal des Jeunes</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div>
+        <div class="reveal">
+          <div class="section-label">✉️ Nous contacter</div>
+          <h2 class="big-title"><span class="creme">Prenons</span><br><span class="brique">contact</span></h2>
+        </div>
+        <div class="contact-cards reveal">
+          <div class="contact-card"><div class="cc-ico">📞</div><div><div class="cc-label">Téléphone</div><div class="cc-val"><a href="tel:0769747488">07 69 74 74 88</a></div></div></div>
+          <div class="contact-card"><div class="cc-ico">✉️</div><div><div class="cc-label">Email</div><div class="cc-val"><a href="mailto:cali.malo35@gmail.com">cali.malo35@gmail.com</a></div></div></div>
+          <div class="contact-card"><div class="cc-ico">📸</div><div><div class="cc-label">Instagram</div><div class="cc-val"><a href="https://instagram.com/cali.malo">@cali.malo</a></div></div></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="form-box">
+          <div class="form-box-title">✉ Nous écrire</div>
+          <div class="form-row">
+            <div class="form-group"><label>Prénom</label><input type="text" placeholder="Votre prénom"></div>
+            <div class="form-group"><label>Nom</label><input type="text" placeholder="Votre nom"></div>
+          </div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="votre@email.com"></div>
+          <div class="form-group">
+            <label>Sujet</label>
+            <select>
+              <option value="">-- Choisir --</option>
+              <option>Rejoindre l'association</option>
+              <option>Participer à l'événement</option>
+              <option>Partenariat</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Message</label><textarea placeholder="Votre message..."></textarea></div>
+          <a href="#" class="btn-pill btn-brique" style="display:flex;justify-content:center;margin-top:0.5rem">Envoyer →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Cali<span>'</span>Malo</div>
+  <div class="footer-mid">
+    <p>© 2026 Club de Callisthénie &amp; Street Workout de Saint-Malo</p>
+    <p class="affil">Affilié FFSWF · Street Workout Bretagne</p>
+  </div>
+  <a href="https://instagram.com/cali.malo" class="footer-ig">📸 @CALI.MALO</a>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal, .reveal-left');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+reveals.forEach(r => obs.observe(r));
+
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 130) cur = s.id; });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--creme)' : '';
+  });
+});
+</script>
+</body>
+</html>
